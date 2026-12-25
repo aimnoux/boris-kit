@@ -1,25 +1,22 @@
+![Boris Kit · Claude Code](assets/boris-kit.svg)
+
 <div align="center">
 
-# Boris Kit
-
-[Русский](README.md) · **English**
-
-Project instructions and four skills for Claude Code
-
-[Quick start](#start) · [Example](#example) · [Skills](#skills) · [Project files](#files) · [Rollback](#undo)
+[Русский](README.md) · **English** · [Skills](#skills) · [Files](#files) · [Rollback](#undo)
 
 </div>
 
-Boris Kit helps Claude understand your project and test it from a user's perspective. Explain how your product should work once. Claude records those decisions alongside your code and uses them on future tasks.
+**Boris Kit** gives Claude Code four skills and a set of instructions tailored to your project. Inspired by [12 tips from the creator of Claude Code](https://x.com/bcherny/status/2135821781680509089).
 
-For a pizza shop, “the menu has loaded” means customers can see prices and add a pizza to their cart. If all they can see is the heading, the check should fail.
+> **“Done. I tested it.”** What exactly did you test, Claude?
+>
+> With Boris Kit, you can agree on what counts as a pass. For a profile edit, Claude should reload the page and check that the new name stuck. [See the example ↓](#example)
 
-<a id="start"></a>
-## Quick start
+## 🚀 Get started
 
-Open your project folder in Claude Code. Copy **one complete prompt, including the URL**. Claude needs access to GitHub and your project files. You can leave the download and terminal commands to Claude.
+Open your project folder in Claude Code and **send one complete message**. The link is included. Claude needs access to GitHub and your project files. You can leave the terminal work to Claude.
 
-The templates and setup guide are in Russian. The prompts below ask Claude to adapt the new files to English.
+The templates are in Russian. Both prompts ask Claude to adapt them to English.
 
 ### Start a new project
 
@@ -39,44 +36,51 @@ Inspect the code, instructions, and tests. Preserve my edits and suggest only wh
 Wait for approval. Then apply the changes, run checks, and show me what changed.
 ```
 
-**Before you approve**, review the files Claude proposes to add or edit. You can choose a subset. **After setup**, ask Claude to show the first user flow it verified and identify anything it couldn't test.
+Claude will show a plan and wait for approval. Pick just the parts you need.
 
 <a id="example"></a>
-## Example verification
+## 🔎 Catch a bug that looks like a success
 
-Suppose you've just added checkout to a pizza shop's website. Send this in your project chat.
+You ask Claude to add profile editing. You change your name, click Save, and see “Saved”. Reload the page and your old name is back.
+
+Here's how to give Claude that check.
 
 ```text
-/boris-verify In the test environment, add one pepperoni pizza to the cart
-and quickly click “Place order” twice. Check how many orders reached the kitchen.
+/boris-verify Change the name on a test profile from Max to Alex.
+Save, reload the page, and check which name appears.
+Show the expected and actual names at each step.
 ```
 
-| What Claude observes | Verdict |
-| --- | --- |
-| The kitchen receives one order for one pizza | Pass |
-| The kitchen receives two orders | Bug. Include steps to reproduce it |
-| The website shows one confirmation, but Claude can't access kitchen orders | Unverified |
+**Sample report for a broken save**
 
-This is why it helps to say where to check the result. A single “Thanks for your order” message tells you very little about how many tickets the kitchen received.
+| Step | Expected | Observed |
+| --- | --- | --- |
+| Click Save | Alex | ✅ Alex |
+| Reload the page | Alex | ❌ Max |
+
+Add “After a reload, the user sees the last saved name” to [PRODUCT.md](templates/docs/PRODUCT.md). Claude can now use that rule in future checks.
 
 <a id="skills"></a>
-## Four skills
+## 🧰 Four skills
 
 Type a command in Claude Code and describe the task in your own words.
 
-| Skill | When to use it | What you get |
+| Goal | Skill | Example request |
 | --- | --- | --- |
-| [`/boris`](templates/.claude/skills/boris/SKILL.md) | The project has changed | Gaps between instructions and code, plus a focused update plan |
-| [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | A feature is ready | Expected and observed behavior, including an edge case |
-| [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Before merging | Confirmed issues with file locations and reproduction steps, plus separate hypotheses |
-| [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | A specific action is slow | Before and after measurements under the same conditions, compared with your target |
+| Catch stale instructions | [`/boris`](templates/.claude/skills/boris/SKILL.md) | We changed the startup command. Which docs are out of date? |
+| Test a user flow | [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | Check that a new name survives a reload |
+| Review a change | [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Can one user edit another user’s profile? |
+| Improve performance | [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | Get profile load time under half a second. Compare before and after |
 
 If a command is missing, start a new session in the project or ask Claude to read the corresponding `.claude/skills/<name>/SKILL.md`.
 
 <a id="files"></a>
-## Project files
+## 📂 Project files
 
 The full kit includes ten files. Four define the skills above. You can edit the other six whenever your project changes.
+
+<details>
+<summary>Explore the files and templates</summary>
 
 | File | What to keep there |
 | --- | --- |
@@ -86,6 +90,8 @@ The full kit includes ten files. Four define the skills above. You can edit the 
 | [docs/SECURITY.md](templates/docs/SECURITY.md) | Who can access data, what could go wrong, and how to test for it |
 | [docs/boris/prompts.md](templates/docs/boris/prompts.md) | Sample prompts for everyday tasks |
 | [docs/boris/routines.md](templates/docs/boris/routines.md) | Recurring checks and when to run them |
+
+</details>
 
 The [installer](install.py) only creates missing files. Claude can update existing instructions with your approval. External integrations, permission changes, publishing, and scheduled jobs each require separate approval.
 
