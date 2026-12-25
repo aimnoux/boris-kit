@@ -6,11 +6,9 @@
 
 </div>
 
-**Boris Kit** gives Claude Code four skills and a set of instructions tailored to your project. Inspired by [12 tips from the creator of Claude Code](https://x.com/bcherny/status/2135821781680509089).
+**Boris Kit** helps you set up Claude Code for your repository. Claude reads your code, documents how the project works, and gets four skills for verification, code review, performance tuning, and keeping instructions current.
 
-> **“Done. I tested it.”** What exactly did you test, Claude?
->
-> With Boris Kit, you can agree on what counts as a pass. For a profile edit, Claude should reload the page and check that the new name stuck. [See the example ↓](#example)
+> Already have a `CLAUDE.md`? The installer keeps it and adds only missing files. [See the setup example](#example)
 
 ## 🚀 Get started
 
@@ -39,26 +37,21 @@ Wait for approval. Then apply the changes, run checks, and show me what changed.
 Claude will show a plan and wait for approval. Pick just the parts you need.
 
 <a id="example"></a>
-## 🔎 Catch a bug that looks like a success
+## 🔎 What changes after setup
 
-You ask Claude to add profile editing. You change your name, click Save, and see “Saved”. Reload the page and your old name is back.
+Here's a full installation in a repository that already has a `CLAUDE.md` and none of the other kit files.
 
-Here's how to give Claude that check.
-
-```text
-/boris-verify Change the name on a test profile from Max to Alex.
-Save, reload the page, and check which name appears.
-Show the expected and actual names at each step.
+```diff
+  CLAUDE.md                         kept as is
++ docs/PRODUCT.md                   acceptance criteria
++ docs/DESIGN.md                    interface guidelines
++ docs/SECURITY.md                  threat model
++ docs/boris/                       sample prompts and recurring tasks
++ .claude/skills/                   four Boris Kit skills
++ .boris-kit.json                   local rollback manifest
 ```
 
-**Sample report for a broken save**
-
-| Step | Expected | Observed |
-| --- | --- | --- |
-| Click Save | Alex | ✅ Alex |
-| Reload the page | Alex | ❌ Max |
-
-Add “After a reload, the user sees the last saved name” to [PRODUCT.md](templates/docs/PRODUCT.md). Claude can now use that rule in future checks.
+The installer adds nine kit files and a manifest. Running it again with the same manifest preserves your edits. If your existing `CLAUDE.md` needs updates, Claude will show you the proposed changes first.
 
 <a id="skills"></a>
 ## 🧰 Four skills
@@ -68,9 +61,9 @@ Type a command in Claude Code and describe the task in your own words.
 | Goal | Skill | Example request |
 | --- | --- | --- |
 | Catch stale instructions | [`/boris`](templates/.claude/skills/boris/SKILL.md) | We changed the startup command. Which docs are out of date? |
-| Test a user flow | [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | Check that a new name survives a reload |
-| Review a change | [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Can one user edit another user’s profile? |
-| Improve performance | [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | Get profile load time under half a second. Compare before and after |
+| Test a user flow | [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | Run the main flow from PRODUCT.md and check one edge case |
+| Review a change | [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Review the diff against SECURITY.md and flag missing tests |
+| Improve performance | [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | Find the slowest build step and compare timings before and after the change |
 
 If a command is missing, start a new session in the project or ask Claude to read the corresponding `.claude/skills/<name>/SKILL.md`.
 
