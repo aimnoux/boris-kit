@@ -1,161 +1,145 @@
 <div align="center">
 
-![Boris Kit · Claude Code](assets/boris-kit.svg)
+![Boris Kit](assets/boris-kit.svg)
 
-**Set up Claude Code for your project with one message.**
+**12 practices from the creator of Claude Code, adapted to your coding agent**
 
-[![Claude Code skills](https://img.shields.io/badge/Claude_Code-4_skills-ffda75?style=flat-square)](#skills)
-[![Installer Python 3.9+](https://img.shields.io/badge/installer-Python_3.9%2B-89c4ff?style=flat-square)](AGENT-SETUP.md)
+[![Setup via chat](https://img.shields.io/badge/setup-via_chat-ff956e?style=flat-square)](#start)
+[![4 skills](https://img.shields.io/badge/skills-4-ffda75?style=flat-square)](#skills)
+[![Markdown](https://img.shields.io/badge/core-Markdown-89c4ff?style=flat-square)](INSTALL.md#english)
 
 [Русский](README.md) · **English**
 
-[Quick start](#start) · [Skills](#skills) · [Setup](#example) · [FAQ](#faq)
+[Quick start](#start) · [Skills](#skills) · [All 12 practices](#practices) · [FAQ](#faq)
 
 </div>
 
-**Boris Kit** keeps the answers to recurring questions in your repository. How do you run the project? Which user flows matter? What counts as done?
+**Boris Kit** gives your agent a way to remember how the project works, what counts as done and how to verify it. The agent reads your project, proposes the smallest useful changes and saves approved instructions alongside the code.
 
-Claude reads your code and proposes project instructions. You choose which changes to accept. The installer preserves your existing `CLAUDE.md`.
+Designed for Claude Code, Codex, Pi, DSH and other agents that can read GitHub and edit project files. The kit is plain Markdown. It requires no Python runtime, plugin or separate installer.
 
 <a id="start"></a>
 
 ## Quick start
 
-Open your project folder in Claude Code and send **one of the two prompts, including the URL**. Claude needs access to GitHub and your project files. It handles the download and setup.
+Open your project folder in your agent. Copy **one complete message, including the link**. You can leave the terminal work to the agent.
 
-The templates are in Russian. Both prompts ask Claude to adapt them to English.
-
-### Start a new project
+### Start from scratch
 
 ```text
 https://github.com/aimnoux/boris-kit
-Read README.en.md and AGENT-SETUP.md. Set up Boris Kit in this folder in English.
-Ask what I want to build, help me choose a stack, and suggest a first user flow to test.
-Show me the plan and wait for approval. Then set up the project and show how you verified it.
+Read INSTALL.md (English section) from the linked repository. Set up Boris Kit here.
+Ask what I want to build. Help me choose a stack if I haven't picked one.
+Propose the smallest working project and a first check.
+Wait for my approval. Then create the project and show the result of the check.
 ```
 
-### Use an existing codebase
+### Use an existing project
 
 ```text
 https://github.com/aimnoux/boris-kit
-Read README.en.md and AGENT-SETUP.md. Adapt Boris Kit to this project in English.
-Inspect the code, instructions, and tests. Preserve my edits and suggest only what's missing.
-Wait for approval. Then apply the changes, run checks, and show me what changed.
+Read INSTALL.md (English section) from the linked repository. Adapt Boris Kit to my project.
+Inspect the code, instructions and checks. Preserve my rules and unfinished edits.
+Show me what's missing and wait for approval before writing.
+Apply the agreed changes, verify the result and explain how to undo your edits.
 ```
 
-### Run your first check
-
-After setup, send this in your project chat.
-
-```text
-/boris-verify Run the main flow from docs/PRODUCT.md in a test environment.
-Include one edge case. Show expected and actual results.
-```
-
-If Claude can't run the app, it will flag what still needs manual verification.
-
-<a id="skills"></a>
-
-## Four Claude Code skills
-
-| Goal | Skill | Example request |
-| --- | --- | --- |
-| Catch stale instructions | [`/boris`](templates/.claude/skills/boris/SKILL.md) | We changed the startup command. Which docs are out of date? |
-| Test a user flow | [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | Run the main flow from PRODUCT.md and check one edge case |
-| Review a change | [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Review the diff against SECURITY.md and flag missing tests |
-| Improve performance | [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | Find the slowest build step and compare timings before and after the change |
-
-[More prompts](templates/docs/boris/prompts.md) · [Recurring checks](templates/docs/boris/routines.md)
+> [!TIP]
+> If you already know what you want to build, add it to the prompt. The agent can then ask just for the missing decisions.
 
 <a id="example"></a>
 
-## What changes in your repository
+## What stays in your project
 
-Here's a full installation in a repository that already has a `CLAUDE.md` and none of the other kit files.
+If you already have instructions, the agent will suggest targeted additions. Multiple agents can share one source of project decisions. If your client doesn't load instructions automatically, the agent will give you a sentence to start future sessions.
 
-```diff
-  CLAUDE.md                         kept as is
-+ docs/PRODUCT.md                   acceptance criteria
-+ docs/DESIGN.md                    interface guidelines
-+ docs/SECURITY.md                  threat model
-+ docs/boris/                       sample prompts and recurring tasks
-+ .claude/skills/                   four Boris Kit skills
-+ .boris-kit.json                   local rollback manifest
+Try this first task after setup.
+
+```text
+Check the main flow and an edge case in a test environment without editing the code.
+Show what you expected, what happened and how I can repeat the check.
 ```
 
-The installer adds nine kit files and a manifest. Running it again with the same manifest preserves your edits. If your existing `CLAUDE.md` needs updates, Claude will show you the proposed changes first.
+A good setup lets the agent find the entry point, identify the success criterion and show an observed result. If it can't run a check, it should explain why and give you a manual alternative.
 
-<a id="files"></a>
+<a id="skills"></a>
 
-<details>
-<summary>Explore the files and templates</summary>
+## Four skills
 
-| File | What to keep there |
+Describe the task in your own words. The agent can use native skills or follow the same guidance from your project instructions.
+
+| Task | What the agent does |
 | --- | --- |
-| [CLAUDE.md](templates/CLAUDE.md) | How to run the project, make changes, and verify them |
-| [docs/PRODUCT.md](templates/docs/PRODUCT.md) | What users should be able to do and how to tell when it works |
-| [docs/DESIGN.md](templates/docs/DESIGN.md) | Interface conventions, loading states, and errors |
-| [docs/SECURITY.md](templates/docs/SECURITY.md) | Who can access data, what could go wrong, and how to test for it |
-| [docs/boris/prompts.md](templates/docs/boris/prompts.md) | Sample prompts for everyday tasks |
-| [docs/boris/routines.md](templates/docs/boris/routines.md) | Recurring checks and when to run them |
+| [Verify behavior](skills/verify.md#english) | Exercises a real user flow and a boundary case |
+| [Review a change](skills/review.md#english) | Finds issues, shows evidence and follows fixes through verification when asked |
+| [Improve performance](skills/optimize.md#english) | Identifies a bottleneck and compares measurements under the same conditions |
+| [Explain a system](skills/explain.md#english) | Traces the source through a diagram, interactive example or video |
 
-</details>
+<a id="practices"></a>
+
+## All 12 practices
+
+The numbers follow [Boris Cherny’s thread](https://x.com/bcherny/status/2135821781680509089). Available features depend on the agent and its tools.
+
+| # | Practice | Guide |
+| --- | --- | --- |
+| 1 | Coordinate related work in Projects or via Tag and delegate independent tasks | [Coordination](practices/planning.md#english) · [Environment](practices/environment.md#english) |
+| 2 | Move long-running work to the cloud | [Environment](practices/environment.md#english) |
+| 3 | Reduce repetitive approvals with Auto Mode | [Autonomy](practices/environment.md#english) |
+| 4 | Give the agent a way to check its own work | [Verification](skills/verify.md#english) |
+| 5 | Schedule useful recurring tasks | [Routines](practices/routines.md#english) |
+| 6 | Specify the desired outcome | [Planning](practices/planning.md#english) |
+| 7 | Supply missing context through tools and MCP | [Context](practices/context.md#english) |
+| 8 | Keep principles and threat models close to the code | [Product](principles/PRODUCT.md#english) · [Design](principles/DESIGN.md#english) · [Security](principles/SECURITY.md#english) |
+| 9 | Automate reviews and follow-up work within approval policy | [Review](skills/review.md#english) |
+| 10 | Optimize against a measurable target | [Measurement](skills/optimize.md#english) |
+| 11 | Request visual explanations of complex decisions | [Artifacts](skills/explain.md#english) |
+| 12 | Delegate the whole outcome and stay involved in key decisions | [Large tasks](practices/planning.md#english) |
 
 <a id="faq"></a>
 
 ## FAQ
 
 <details>
-<summary><strong>Can I use just part of the kit?</strong></summary>
+<summary><strong>Do I have to use everything?</strong></summary>
 
-Yes. Choose individual skills or documents when reviewing the plan. Claude will copy them manually and record what it added.
-
-</details>
-
-<details>
-<summary><strong>Why are the /boris commands missing?</strong></summary>
-
-If a command is missing, start a new session in the project or ask Claude to read the corresponding `.claude/skills/<name>/SKILL.md`.
+By default the agent proposes all 12 practices. Pick the parts you want when reviewing the plan. The kit imposes no stack, document location or directory layout. One instruction file may be enough for a small project.
 
 </details>
 
 <details>
-<summary><strong>What requires separate approval?</strong></summary>
+<summary><strong>What if my agent lacks a feature?</strong></summary>
 
-External integrations, permission changes, publishing, and scheduled jobs each require separate approval.
+The agent should offer a practical alternative. Without a scheduler, for instance, you get a reusable manual task. Where no equivalent exists, the agent should flag the gap. New integrations, permission changes, paid resources, schedules and publishing require separate approval.
+
+</details>
+
+<details>
+<summary><strong>How do I update or migrate an older setup?</strong></summary>
+
+Use the existing project prompt. The agent will compare the current instructions with the project and propose only missing changes. Keep your existing skills and any earlier installation manifest.
 
 </details>
 
 <a id="undo"></a>
 
 <details>
-<summary><strong>How do I roll back?</strong></summary>
+<summary><strong>How do I undo setup?</strong></summary>
+
+Keep the agent’s setup summary. Send this in the original conversation or include the summary in a new one.
 
 ```text
-Show me what Boris Kit added and what changed after installation.
-Wait for my approval, then remove only unchanged files created by the kit.
-Show what remains and which edits need manual review.
+Compare the project before and after Boris Kit setup. Show what can be removed.
+Wait for my approval. Remove only your unchanged Boris Kit settings.
+Preserve the project, including any starter code, and show the diff.
 ```
 
-Keep the local `.boris-kit.json` manifest out of Git and available for rollback. The installer leaves customized templates and manual edits in place. If the manifest is missing or the project moved to another drive, ask Claude to review changes manually.
-
-</details>
-
-<details>
-<summary><strong>Technical instructions for the agent</strong></summary>
-
-The installer requires Python 3.9+ and uses only the standard library. If you can't run scripts, follow the manual procedure in [AGENT-SETUP.md](AGENT-SETUP.md).
-
-1. Fetch https://github.com/aimnoux/boris-kit into a separate temporary directory outside the target project. Record the commit SHA. If the browser fails, try Git or https://raw.githubusercontent.com/aimnoux/boris-kit/main/README.en.md. Report access limitations. Confirm both paths and use the requested revision. Read the setup guide, installer, and templates before running anything. Never execute remote code directly. Obtain separate approval for integrations, permissions, schedules, and publishing.
-2. **New project.** Clarify the purpose, stack, and first testable outcome. Propose minimal application files, a user flow, and a way to verify it. Explain any stack recommendation in terms of the task.
-3. **Existing project.** Read local instructions and the README. Inspect Git status, staged and unstaged changes, entry points, builds, tests, and CI. Record existing failures from safe local checks. Avoid secrets. Look for equivalent files and skill name conflicts. Link to existing guidance where possible.
-4. Preview the changes. Explain what exists, what's missing, and how to verify it. Get approval before writing to the project. For a partial setup, copy only approved parts manually and track them for rollback.
-5. For a full setup, run the installer after approval. Adapt new files using project facts and the user's answers. Replace sample content and questions. Make only approved targeted changes to existing files. Avoid duplicate rules. On repeat runs, check for drift and stop if everything is current.
-6. Verify the kit and run the project's own checks. Record the launch command, user action, and observed result. If the app can't run yet, provide a manual test plan and mark the flow as unverified.
-7. Show the final diff against the initial state, including new files that plain `git diff` omits. Identify your edits and explain rollback. Keep the installation manifest out of Git.
+If the baseline can't be established, the agent should leave uncertain changes intact.
 
 </details>
 
 ---
 
-Boris Kit · An independent adaptation of [Boris Cherny’s 12 tips](https://x.com/bcherny/status/2135821781680509089) by [maxouni](https://t.me/maxouniai).
+**Agents setting up a project from this link** should start with [INSTALL.md](INSTALL.md#english). Apply only approved guidance in the project's language.
+
+An independent adaptation by [maxouni](https://t.me/maxouniai).
