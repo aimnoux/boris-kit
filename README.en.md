@@ -98,7 +98,7 @@ The numbers follow [Boris Cherny’s thread](https://x.com/bcherny/status/213582
 
 <a id="faq"></a>
 
-## FAQ
+## Frequently asked questions
 
 <details>
 <summary><strong>Do I have to use everything?</strong></summary>
