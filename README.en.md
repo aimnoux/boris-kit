@@ -4,7 +4,6 @@
 
 **Set up Claude Code for your project with one message.**
 
-[![Boris Kit 1.1.0](https://img.shields.io/badge/Boris_Kit-v1.1.0-ff956e?style=flat-square)](install.py)
 [![Claude Code skills](https://img.shields.io/badge/Claude_Code-4_skills-ffda75?style=flat-square)](#skills)
 [![Installer Python 3.9+](https://img.shields.io/badge/installer-Python_3.9%2B-89c4ff?style=flat-square)](AGENT-SETUP.md)
 
@@ -159,4 +158,4 @@ The installer requires Python 3.9+ and uses only the standard library. If you ca
 
 ---
 
-Boris Kit · v1.1.0 · An independent adaptation of [Boris Cherny’s 12 tips](https://x.com/bcherny/status/2135821781680509089) by [maxouni](https://t.me/maxouniai).
+Boris Kit · An independent adaptation of [Boris Cherny’s 12 tips](https://x.com/bcherny/status/2135821781680509089) by [maxouni](https://t.me/maxouniai).
