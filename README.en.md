@@ -1,18 +1,28 @@
-![Boris Kit · Claude Code](assets/boris-kit.svg)
-
 <div align="center">
 
-[Русский](README.md) · **English** · [Skills](#skills) · [Files](#files) · [Rollback](#undo)
+![Boris Kit · Claude Code](assets/boris-kit.svg)
+
+**Set up Claude Code for your project with one message.**
+
+[![Boris Kit 1.1.0](https://img.shields.io/badge/Boris_Kit-v1.1.0-ff956e?style=flat-square)](install.py)
+[![Claude Code skills](https://img.shields.io/badge/Claude_Code-4_skills-ffda75?style=flat-square)](#skills)
+[![Installer Python 3.9+](https://img.shields.io/badge/installer-Python_3.9%2B-89c4ff?style=flat-square)](AGENT-SETUP.md)
+
+[Русский](README.md) · **English**
+
+[Quick start](#start) · [Skills](#skills) · [Setup](#example) · [FAQ](#faq)
 
 </div>
 
-**Boris Kit** helps you set up Claude Code for your repository. Claude reads your code, documents how the project works, and gets four skills for verification, code review, performance tuning, and keeping instructions current.
+**Boris Kit** keeps the answers to recurring questions in your repository. How do you run the project? Which user flows matter? What counts as done?
 
-> Already have a `CLAUDE.md`? The installer keeps it and adds only missing files. [See the setup example](#example)
+Claude reads your code and proposes project instructions. You choose which changes to accept. The installer preserves your existing `CLAUDE.md`.
 
-## 🚀 Get started
+<a id="start"></a>
 
-Open your project folder in Claude Code and **send one complete message**. The link is included. Claude needs access to GitHub and your project files. You can leave the terminal work to Claude.
+## Quick start
+
+Open your project folder in Claude Code and send **one of the two prompts, including the URL**. Claude needs access to GitHub and your project files. It handles the download and setup.
 
 The templates are in Russian. Both prompts ask Claude to adapt them to English.
 
@@ -34,10 +44,33 @@ Inspect the code, instructions, and tests. Preserve my edits and suggest only wh
 Wait for approval. Then apply the changes, run checks, and show me what changed.
 ```
 
-Claude will show a plan and wait for approval. Pick just the parts you need.
+### Run your first check
+
+After setup, send this in your project chat.
+
+```text
+/boris-verify Run the main flow from docs/PRODUCT.md in a test environment.
+Include one edge case. Show expected and actual results.
+```
+
+If Claude can't run the app, it will flag what still needs manual verification.
+
+<a id="skills"></a>
+
+## Four Claude Code skills
+
+| Goal | Skill | Example request |
+| --- | --- | --- |
+| Catch stale instructions | [`/boris`](templates/.claude/skills/boris/SKILL.md) | We changed the startup command. Which docs are out of date? |
+| Test a user flow | [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | Run the main flow from PRODUCT.md and check one edge case |
+| Review a change | [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Review the diff against SECURITY.md and flag missing tests |
+| Improve performance | [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | Find the slowest build step and compare timings before and after the change |
+
+[More prompts](templates/docs/boris/prompts.md) · [Recurring checks](templates/docs/boris/routines.md)
 
 <a id="example"></a>
-## 🔎 What changes after setup
+
+## What changes in your repository
 
 Here's a full installation in a repository that already has a `CLAUDE.md` and none of the other kit files.
 
@@ -53,24 +86,7 @@ Here's a full installation in a repository that already has a `CLAUDE.md` and no
 
 The installer adds nine kit files and a manifest. Running it again with the same manifest preserves your edits. If your existing `CLAUDE.md` needs updates, Claude will show you the proposed changes first.
 
-<a id="skills"></a>
-## 🧰 Four skills
-
-Type a command in Claude Code and describe the task in your own words.
-
-| Goal | Skill | Example request |
-| --- | --- | --- |
-| Catch stale instructions | [`/boris`](templates/.claude/skills/boris/SKILL.md) | We changed the startup command. Which docs are out of date? |
-| Test a user flow | [`/boris-verify`](templates/.claude/skills/boris-verify/SKILL.md) | Run the main flow from PRODUCT.md and check one edge case |
-| Review a change | [`/boris-review`](templates/.claude/skills/boris-review/SKILL.md) | Review the diff against SECURITY.md and flag missing tests |
-| Improve performance | [`/boris-optimize`](templates/.claude/skills/boris-optimize/SKILL.md) | Find the slowest build step and compare timings before and after the change |
-
-If a command is missing, start a new session in the project or ask Claude to read the corresponding `.claude/skills/<name>/SKILL.md`.
-
 <a id="files"></a>
-## 📂 Project files
-
-The full kit includes ten files. Four define the skills above. You can edit the other six whenever your project changes.
 
 <details>
 <summary>Explore the files and templates</summary>
@@ -86,10 +102,35 @@ The full kit includes ten files. Four define the skills above. You can edit the 
 
 </details>
 
-The [installer](install.py) only creates missing files. Claude can update existing instructions with your approval. External integrations, permission changes, publishing, and scheduled jobs each require separate approval.
+<a id="faq"></a>
+
+## FAQ
+
+<details>
+<summary><strong>Can I use just part of the kit?</strong></summary>
+
+Yes. Choose individual skills or documents when reviewing the plan. Claude will copy them manually and record what it added.
+
+</details>
+
+<details>
+<summary><strong>Why are the /boris commands missing?</strong></summary>
+
+If a command is missing, start a new session in the project or ask Claude to read the corresponding `.claude/skills/<name>/SKILL.md`.
+
+</details>
+
+<details>
+<summary><strong>What requires separate approval?</strong></summary>
+
+External integrations, permission changes, publishing, and scheduled jobs each require separate approval.
+
+</details>
 
 <a id="undo"></a>
-## Rollback
+
+<details>
+<summary><strong>How do I roll back?</strong></summary>
 
 ```text
 Show me what Boris Kit added and what changed after installation.
@@ -98,6 +139,8 @@ Show what remains and which edits need manual review.
 ```
 
 Keep the local `.boris-kit.json` manifest out of Git and available for rollback. The installer leaves customized templates and manual edits in place. If the manifest is missing or the project moved to another drive, ask Claude to review changes manually.
+
+</details>
 
 <details>
 <summary><strong>Technical instructions for the agent</strong></summary>
